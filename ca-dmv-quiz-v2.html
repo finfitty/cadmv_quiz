@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California DMV Practice Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:       #1a73e8;
+    --blue-dark:  #1557b0;
+    --blue-light: #e8f0fe;
+    --green:      #1e8e3e;
+    --green-bg:   #e6f4ea;
+    --green-border:#34a853;
+    --red:        #d93025;
+    --red-bg:     #fce8e6;
+    --red-border: #ea4335;
+    --surface:    #ffffff;
+    --surface2:   #f8f9fa;
+    --border:     #dadce0;
+    --text-pri:   #202124;
+    --text-sec:   #5f6368;
+    --text-hint:  #80868b;
+    --shadow-1:   0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+    --shadow-2:   0 2px 6px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.08);
+    --shadow-3:   0 4px 12px rgba(0,0,0,.15), 0 2px 4px rgba(0,0,0,.08);
+    --radius:     12px;
+    --radius-sm:  8px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  body {
+    font-family: 'Roboto', 'Google Sans', sans-serif;
+    background: #f1f3f4;
+    color: var(--text-pri);
+    min-height: 100vh;
+  }
+
+  .screen { display:none; }
+  .screen.active { display:block; }
+
+  /* ─── TOP NAV ─── */
+  .topnav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-1);
+  }
+  .topnav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-pri);
+  }
+  .topnav-icon {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 16px;
+  }
+  .topnav-right {
+    font-size: 13px;
+    color: var(--text-sec);
+    font-family: 'Google Sans', sans-serif;
+  }
+
+  /* ─── SHARED CONTAINER ─── */
+  .page-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+  .card-body { padding: 24px; }
+
+  /* ─── INTRO ─── */
+  .intro-hero {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    padding: 32px 24px 28px;
+    color: white;
+    text-align: center;
+  }
+  .intro-hero .state-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+  .intro-hero h1 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: clamp(26px, 5vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .intro-hero p {
+    font-size: 15px;
+    opacity: 0.88;
+    line-height: 1.6;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* CTA block — lives ABOVE the category list */
+  .cta-block {
+    padding: 20px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .cta-stats {
+    display: flex;
+    gap: 20px;
+  }
+  .cta-stat { text-align: center; }
+  .cta-stat-num {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .cta-stat-lbl {
+    font-size: 11px;
+    color: var(--text-sec);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 13px 32px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(26,115,232,0.4);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover  { background: var(--blue-dark); box-shadow: 0 4px 12px rgba(26,115,232,0.5); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .cat-list { padding: 16px 24px 20px; }
+  .cat-list-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-hint);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 5px 12px;
+    font-size: 12px;
+    color: var(--text-sec);
+    font-weight: 500;
+  }
+  .cat-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+  /* ─── QUIZ ─── */
+  .progress-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px 10px;
+    position: sticky;
+    top: 56px;
+    z-index: 90;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-cat {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+  .progress-nums { font-size: 13px; color: var(--text-sec); font-weight: 500; }
+  .progress-track {
+    height: 4px;
+    background: #e0e0e0;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    background: var(--blue);
+  }
+
+  /* live score chips */
+  .score-chips {
+    display: flex;
+    gap: 10px;
+    padding: 14px 20px 0;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .chip-green { background: var(--green-bg); color: var(--green); }
+  .chip-red   { background: var(--red-bg);   color: var(--red);   }
+
+  .question-card { margin-top: 12px; }
+
+  .question-num {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-hint);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-family: 'Google Sans', sans-serif;
+    font-size: clamp(17px, 3vw, 21px);
+    font-weight: 500;
+    color: var(--text-pri);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  /* ── OPTIONS ── */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    text-align: left;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .option:hover:not(.locked) {
+    border-color: var(--blue);
+    background: var(--blue-light);
+  }
+  .option.selected {
+    border-color: var(--blue);
+    background: var(--blue-light);
+    transform: none;
+  }
+  .option.correct {
+    border-color: var(--green-border);
+    background: var(--green-bg);
+  }
+  .option.wrong {
+    border-color: var(--red-border);
+    background: var(--red-bg);
+  }
+  .option.locked { cursor: default; }
+
+  .option-badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-sec);
+    flex-shrink: 0;
+    transition: all 0.15s;
+    background: white;
+  }
+  .option.selected .option-badge {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: white;
+  }
+  .option.correct .option-badge {
+    border-color: var(--green-border);
+    background: var(--green-border);
+    color: white;
+  }
+  .option.wrong .option-badge {
+    border-color: var(--red-border);
+    background: var(--red-border);
+    color: white;
+  }
+
+  .option-text {
+    font-size: 15px;
+    color: var(--text-pri);
+    line-height: 1.45;
+    flex: 1;
+  }
+  .option.correct .option-text { color: var(--green); font-weight: 500; }
+  .option.wrong   .option-text { color: var(--red);   font-weight: 500; }
+
+  .option-status {
+    font-size: 18px;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .option.correct .option-status,
+  .option.wrong   .option-status { opacity: 1; }
+
+  /* ── FEEDBACK BANNER ── */
+  .feedback {
+    display: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 14px;
+    animation: slideDown 0.2s ease;
+  }
+  .feedback.visible { display: flex; gap: 12px; align-items: flex-start; }
+  .feedback-correct { background: var(--green-bg); border: 1px solid var(--green-border); }
+  .feedback-wrong   { background: var(--red-bg);   border: 1px solid var(--red-border);   }
+
+  @keyframes slideDown {
+    from { opacity:0; transform:translateY(-8px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .feedback-icon { font-size: 20px; flex-shrink:0; margin-top:1px; }
+  .feedback-body {}
+  .feedback-title {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .feedback-correct .feedback-title { color: var(--green); }
+  .feedback-wrong   .feedback-title { color: var(--red); }
+  .feedback-text { font-size: 14px; color: var(--text-sec); line-height: 1.6; }
+
+  /* ── ACTIONS ── */
+  .action-bar {
+    padding: 16px 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    position: sticky;
+    bottom: 0;
+    z-index: 90;
+    box-shadow: 0 -2px 8px rgba(0,0,0,.07);
+  }
+
+  .btn-confirm {
+    flex: 1;
+    border: 2px solid var(--border);
+    background: var(--surface2);
+    color: var(--text-hint);
+    border-radius: 24px;
+    padding: 13px 24px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: not-allowed;
+    transition: all 0.2s;
+  }
+  .btn-confirm.ready {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(26,115,232,0.35);
+  }
+  .btn-confirm.ready:hover  { background: var(--blue-dark); }
+  .btn-confirm.ready:active { transform: scale(0.97); }
+
+  .btn-next {
+    flex: 1;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 13px 24px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 2px 6px rgba(26,115,232,0.35);
+    transition: background 0.2s, transform 0.1s;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-next:hover  { background: var(--blue-dark); }
+  .btn-next:active { transform: scale(0.97); }
+
+  .btn-restart {
+    background: transparent;
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 12px 20px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-sec);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-restart:hover { border-color: var(--text-sec); color: var(--text-pri); }
+
+  /* ─── RESULT ─── */
+  .result-hero {
+    padding: 32px 24px 24px;
+    text-align: center;
+  }
+  .result-donut {
+    width: 120px; height: 120px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .result-donut svg { transform: rotate(-90deg); }
+  .donut-bg { fill: none; stroke: #e0e0e0; stroke-width: 10; }
+  .donut-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dasharray 1s cubic-bezier(.4,0,.2,1); }
+  .result-donut-label {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+  }
+  .result-pct {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .result-pct-sub { font-size: 11px; color: var(--text-hint); margin-top: 2px; }
+
+  .result-verdict {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .result-sub { font-size: 14px; color: var(--text-sec); margin-bottom: 0; }
+
+  .result-chips {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .result-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .breakdown-section { padding: 0 24px 24px; }
+  .breakdown-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-hint);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    padding-top: 4px;
+  }
+  .cat-row { margin-bottom: 14px; }
+  .cat-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .cat-row-name { font-size: 13px; font-weight: 500; color: var(--text-pri); }
+  .cat-row-score { font-size: 13px; font-weight: 600; }
+  .bar-bg { background: #e0e0e0; height: 6px; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+
+  .result-actions {
+    padding: 16px 24px 28px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 480px) {
+    .cta-block { flex-direction: column; align-items: flex-start; }
+    .btn-primary { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="topnav-icon">🚗</div>
+    CA DMV Prep
+  </div>
+  <div class="topnav-right" id="navRight">50 Questions</div>
+</nav>
+
+<!-- ═══════════ INTRO ═══════════ -->
+<div id="intro" class="screen active">
+  <div class="page-wrap" style="padding-top:20px">
+    <div class="card">
+
+      <div class="intro-hero">
+        <div class="state-badge">🏅 California · Class C License</div>
+        <h1>Practice Knowledge Test</h1>
+        <p>Prepare for the official DMV written exam with real questions from the 2026 handbook.</p>
+      </div>
+
+      <!-- ✅ START BUTTON IS HERE — ABOVE THE CATEGORY LIST -->
+      <div class="cta-block">
+        <div class="cta-stats">
+          <div class="cta-stat">
+            <div class="cta-stat-num">50</div>
+            <div class="cta-stat-lbl">Questions</div>
+          </div>
+          <div class="cta-stat">
+            <div class="cta-stat-num">83%</div>
+            <div class="cta-stat-lbl">To Pass</div>
+          </div>
+          <div class="cta-stat">
+            <div class="cta-stat-num">10</div>
+            <div class="cta-stat-lbl">Topics</div>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="startQuiz()">
+          ▶ Start Test
+        </button>
+      </div>
+
+      <div class="cat-list">
+        <div class="cat-list-title">Topics Covered</div>
+        <div class="cat-pills" id="catPills"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ QUIZ ═══════════ -->
+<div id="quiz" class="screen">
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <div class="progress-cat" id="progressCat"></div>
+      <div class="progress-nums" id="progressNums"></div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="page-wrap" style="padding-top:12px; padding-bottom:100px;">
+
+    <div class="score-chips">
+      <div class="chip chip-green" id="chipCorrect">✓ 0 Correct</div>
+      <div class="chip chip-red"   id="chipWrong">✗ 0 Wrong</div>
+    </div>
+
+    <div class="card question-card" style="margin-top:12px;">
+      <div class="card-body">
+        <div class="question-num" id="questionNum"></div>
+        <div class="question-text" id="questionText"></div>
+        <div class="options" id="optionsContainer"></div>
+        <div class="feedback" id="feedback">
+          <div class="feedback-icon" id="feedbackIcon"></div>
+          <div class="feedback-body">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="feedback-text" id="feedbackText"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="action-bar">
+    <button class="btn-restart" onclick="confirmRestart()" title="Start over">↺ Restart</button>
+    <button class="btn-confirm" id="btnConfirm" onclick="confirmAnswer()">Check Answer</button>
+    <button class="btn-next"    id="btnNext"    onclick="nextQuestion()">Next ›</button>
+  </div>
+
+</div>
+
+<!-- ═══════════ RESULT ═══════════ -->
+<div id="result" class="screen">
+  <div class="page-wrap" style="padding-top:20px">
+    <div class="card">
+
+      <div class="result-hero">
+        <div class="result-donut">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle class="donut-bg" cx="60" cy="60" r="52"/>
+            <circle class="donut-fill" id="donutFill" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="result-donut-label">
+            <div class="result-pct" id="resultPct"></div>
+            <div class="result-pct-sub">score</div>
+          </div>
+        </div>
+        <div class="result-verdict" id="resultVerdict"></div>
+        <div class="result-sub" id="resultSub"></div>
+        <div class="result-chips">
+          <div class="result-chip chip-green" id="resultCorrectChip"></div>
+          <div class="result-chip chip-red"   id="resultWrongChip"></div>
+        </div>
+      </div>
+
+      <div class="breakdown-section">
+        <div class="breakdown-title">Score by Category</div>
+        <div id="catBreakdown"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" onclick="startQuiz()">↺ Retake Test</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  { category:"Road Signs", question:"A red octagon sign always means:", options:["Yield to oncoming traffic","Come to a complete stop","No entry permitted","Slow down ahead"], answer:1, explanation:"Red octagons are always STOP signs. Stop completely behind the limit line or crosswalk, yield to all traffic and pedestrians, then proceed when safe." },
+  { category:"Road Signs", question:"A yellow diamond-shaped sign indicates:", options:["A construction zone with doubled fines","A warning about upcoming road conditions","Speed limit change ahead","School zone ahead"], answer:1, explanation:"Yellow diamonds are WARNING signs. They alert you to upcoming hazards — curves, merges, animal crossings, etc." },
+  { category:"Road Signs", question:"What color are motorist service signs (gas, food, lodging)?", options:["Green","Brown","Blue","White"], answer:2, explanation:"Blue signs provide motorist services information — gas stations, rest areas, hospitals, food, and lodging." },
+  { category:"Road Signs", question:"Orange diamond-shaped signs indicate:", options:["School zones","Construction or work zones","Railroad crossings","Animal crossings"], answer:1, explanation:"Orange diamonds mark construction and work zones. Fines are DOUBLED when workers are present." },
+  { category:"Road Signs", question:"A triangular sign with a red border and the word YIELD means:", options:["Stop completely","Slow down and give way to traffic","Do not enter","No passing zone"], answer:1, explanation:"Yield signs are triangular with a red border. Slow down, check for traffic, and yield the right-of-way before proceeding." },
+  { category:"Road Signs", question:"Brown highway signs in California typically indicate:", options:["Motorist services","Recreational areas and points of interest","Warning hazards","Construction zones"], answer:1, explanation:"Brown signs mark recreational areas, parks, campgrounds, and historical or cultural points of interest." },
+  { category:"Road Signs", question:"A white rectangular sign with black text is typically:", options:["A warning sign","A regulatory sign (speed limits, rules)","A guide sign","A service sign"], answer:1, explanation:"White rectangular signs are regulatory — they tell you what you must or must not do. Speed limits, turn restrictions, and lane rules." },
+  { category:"Road Signs", question:"A circular sign with a red 'X' and a railroad symbol means:", options:["Railroad crossing ahead — slow down","Stop — a train is coming","No railroad vehicles permitted","Tracks are not in use"], answer:0, explanation:"This advance warning sign means a railroad crossing is ahead. Slow down and be prepared to stop if a train is approaching." },
+  { category:"Road Signs", question:"A 'Do Not Enter' sign is:", options:["White circle with a red X","Red square with white horizontal bar","White circle with red ring","Red octagon"], answer:1, explanation:"Do Not Enter signs are red squares with a white horizontal bar, typically posted at freeway off-ramps and one-way road entrances." },
+  { category:"Road Signs", question:"A pennant-shaped sign means:", options:["Yield ahead","No passing zone","School zone","Railroad crossing"], answer:1, explanation:"The pennant (five-sided) shape is used exclusively for No Passing Zone signs, posted on the left side of the road." },
+  { category:"Traffic Signals", question:"A flashing red light should be treated as:", options:["A yield sign — slow down","A stop sign — full stop required","Proceed cautiously","Out of service — use your judgment"], answer:1, explanation:"Flashing red = stop sign. Come to a full stop, yield to all traffic and pedestrians, then proceed when safe." },
+  { category:"Traffic Signals", question:"A flashing yellow light means:", options:["Stop and wait for green","Proceed — the light is about to change","Slow down and proceed with caution","Treat it as a stop sign"], answer:2, explanation:"Flashing yellow = caution. Slow down and watch for cross traffic, but you don't have to stop unless there's a hazard." },
+  { category:"Traffic Signals", question:"A solid red right-turn arrow means:", options:["Turn right after stopping if clear","You must NOT turn right","Yield and turn right when safe","Same as a round red light"], answer:1, explanation:"A solid red arrow — unlike a round red light — prohibits turning in that direction entirely. Wait for it to change." },
+  { category:"Traffic Signals", question:"A green arrow pointing left means:", options:["You may turn left; oncoming traffic is stopped","You may turn left from any lane","Yield to oncoming traffic then turn left","You must turn left immediately"], answer:0, explanation:"A green left-turn arrow is a protected signal. Oncoming traffic has a red light, so you can turn without yielding." },
+  { category:"Traffic Signals", question:"A yellow traffic light means:", options:["Speed up to get through the intersection","Slow down and prepare to stop if safe to do so","Stop immediately","Proceed — it will turn green soon"], answer:1, explanation:"Yellow means the signal is about to turn red. Slow down and stop if you safely can. Never speed up to 'beat' a red light." },
+  { category:"Traffic Signals", question:"You are at a red light and want to turn right. There is no 'No Turn on Red' sign. You may:", options:["Turn right at any time","Turn right after a full stop, yielding to pedestrians and traffic","Not turn right on red in California","Turn right only if no other cars are at the intersection"], answer:1, explanation:"Right on red is permitted after a full stop, unless a sign prohibits it. Always yield to pedestrians and cross traffic." },
+  { category:"Lane Markings", question:"Double solid yellow center lines mean:", options:["Passing is allowed from either side if safe","No passing from either direction","Passing allowed during daylight only","One-way road"], answer:1, explanation:"Double solid yellow = no passing zone for either direction. Never cross these lines to pass another vehicle." },
+  { category:"Lane Markings", question:"A broken yellow line on your side of the road means:", options:["Do not cross under any circumstances","Passing is permitted when safe","Construction zone — no passing","Bicycle lane boundary"], answer:1, explanation:"A broken yellow line on your side means passing IS permitted when it's safe to do so." },
+  { category:"Lane Markings", question:"HOV (carpool) lanes in California are separated from regular lanes by:", options:["Broken white lines","Double solid white lines","Solid yellow lines","Orange dashed lines"], answer:1, explanation:"Double white lines separate HOV lanes. You may only enter or exit through designated gaps in these lines." },
+  { category:"Lane Markings", question:"White lane lines separate:", options:["Traffic flowing in opposite directions","Traffic flowing in the same direction","Bike lanes from sidewalks","Turn lanes from merge lanes"], answer:1, explanation:"White lines separate lanes of traffic moving in the SAME direction. Yellow lines separate traffic moving in opposite directions." },
+  { category:"Lane Markings", question:"A solid white line on the right edge of a road indicates:", options:["The edge of the travel lane — do not cross except to exit","A bicycle lane boundary","Parking is allowed here","The lane is ending"], answer:0, explanation:"A solid white edge line marks the right boundary of the travel lane. You should not cross it except to exit the roadway." },
+  { category:"Speed Limits", question:"The default speed limit in a residential area is:", options:["15 mph","25 mph","35 mph","30 mph"], answer:1, explanation:"25 mph is the default in residential areas. Always reduce speed further in low-visibility or hazardous conditions." },
+  { category:"Speed Limits", question:"The maximum speed limit on most California freeways is:", options:["55 mph","60 mph","65 mph","70 mph"], answer:2, explanation:"65 mph on most freeways. Some rural highways allow 70 mph where posted. Always obey posted signs." },
+  { category:"Speed Limits", question:"The speed limit in an alley is:", options:["10 mph","15 mph","20 mph","25 mph"], answer:1, explanation:"15 mph in alleys — the same as most school zones. Both are high-pedestrian environments." },
+  { category:"Speed Limits", question:"You must use your headlights when visibility drops below:", options:["500 feet","1,000 feet","1,500 feet","2,000 feet"], answer:1, explanation:"Headlights are required when you cannot see 1,000 feet ahead — in fog, rain, dust, or at night." },
+  { category:"Speed Limits", question:"In a school zone during active school hours, the typical speed limit is:", options:["15–25 mph","30 mph","25–35 mph","10–15 mph"], answer:0, explanation:"School zones are typically 15–25 mph when children are present. Always watch for crossing guards and pedestrians." },
+  { category:"Right of Way", question:"At an uncontrolled intersection, two cars arrive at the same time. Who yields?", options:["The car going straight yields to the turning car","The car on the LEFT yields to the car on the RIGHT","The smaller vehicle yields to the larger vehicle","The car on the right yields to the car on the left"], answer:1, explanation:"When vehicles arrive simultaneously at an uncontrolled intersection, the driver on the LEFT yields to the driver on the RIGHT." },
+  { category:"Right of Way", question:"Pedestrians have the right of way in:", options:["Marked crosswalks only","Both marked AND unmarked crosswalks","Only when a crossing signal is shown","Only if they stepped off the curb first"], answer:1, explanation:"Pedestrians have right of way in all crosswalks — marked or not. An unmarked crosswalk exists at every intersection." },
+  { category:"Right of Way", question:"You must always yield to a pedestrian using a white cane or guide dog:", options:["Only in marked crosswalks","Only at signalized intersections","Always, regardless of location","Only if they're in your lane"], answer:2, explanation:"Always yield to visually impaired pedestrians — anywhere on the road, not just at crosswalks." },
+  { category:"Right of Way", question:"At a 'T' intersection with no signs, the vehicle on the road that ends must:", options:["Yield to the vehicle on the through road","Proceed first if it arrived first","Both vehicles stop and take turns","Honk to signal intent"], answer:0, explanation:"The vehicle on the terminating road must yield to all traffic on the through road." },
+  { category:"Right of Way", question:"When making a left turn from a one-way street onto another one-way street, you approach from:", options:["The right lane","The center lane","The left lane","Any lane — just signal"], answer:2, explanation:"Left turn from a one-way to a one-way: approach from the left lane and turn into the left lane of the new road." },
+  { category:"Safe Driving", question:"When following a large truck on the freeway, you should:", options:["Follow at the same distance as behind a passenger car","Follow at a greater distance than you would behind a passenger car","Stay in the truck's blind spot for wind protection","Use the left lane to pass immediately"], answer:1, explanation:"Large trucks have large blind spots and longer stopping distances. Increase your following distance significantly." },
+  { category:"Safe Driving", question:"To check your blind spot when changing lanes, you should:", options:["Use only your side mirror","Use only your rearview mirror","Turn your head and look over your shoulder","All of the above simultaneously"], answer:2, explanation:"Mirrors don't cover blind spots. Turn your head and physically look over your shoulder before changing lanes." },
+  { category:"Safe Driving", question:"You must signal continuously for how many feet before turning?", options:["50 feet","75 feet","100 feet","200 feet"], answer:2, explanation:"Signal for at least 100 feet before turning or changing lanes. Earlier on high-speed roads." },
+  { category:"Safe Driving", question:"When driving in fog, you should use:", options:["High-beam headlights","Low-beam headlights","Four-way flashers only","No headlights — they reflect back"], answer:1, explanation:"Low beams in fog. High beams reflect off the moisture and actually reduce your visibility." },
+  { category:"Safe Driving", question:"When your car begins to hydroplane, you should:", options:["Brake hard immediately","Ease off the accelerator and steer straight","Accelerate to power through it","Steer sharply to the shoulder"], answer:1, explanation:"Ease off the gas, grip the wheel firmly, steer straight, and wait for tires to regain traction. Never brake hard." },
+  { category:"Safe Driving", question:"When exiting a freeway, you should begin reducing your speed:", options:["About halfway through the deceleration lane","Immediately upon entering the deceleration lane","Before entering the deceleration lane","After fully exiting onto the surface street"], answer:1, explanation:"Begin reducing speed immediately upon entering the deceleration lane — not before it, which would slow freeway traffic." },
+  { category:"Parking", question:"Parking uphill on a two-way road with NO curb — which way do you turn your front wheels?", options:["Toward the road (left)","Away from the road (right)","Straight ahead","Either direction"], answer:1, explanation:"No curb, uphill: turn wheels RIGHT (away from road). If the car rolls, it rolls off the road instead of into traffic." },
+  { category:"Parking", question:"Parking uphill WITH a curb — which way do you turn your front wheels?", options:["Away from the curb (left, toward traffic)","Into the curb (right)","Straight ahead","Toward traffic always"], answer:0, explanation:"Uphill with curb: turn wheels LEFT (away from curb). If the car rolls back, the curb stops it." },
+  { category:"Parking", question:"Parking downhill (with or without a curb) — which way do you turn your front wheels?", options:["Away from the curb or road","Toward the curb or road (right)","Straight ahead","Toward traffic"], answer:1, explanation:"Downhill always: turn wheels RIGHT toward the curb or road edge. The car rolls into the curb or off the road safely." },
+  { category:"Parking", question:"You are involved in a minor collision. No injuries, very little damage. You should:", options:["Leave your vehicle exactly where it is until police arrive","Move your vehicle out of the traffic lane if possible","Drive away if damage is truly minor","Call 911 before moving anything"], answer:1, explanation:"Move the vehicle out of traffic if you safely can. Exchange information, document the scene, and notify authorities as required." },
+  { category:"Alcohol & DUI", question:"The legal BAC limit for drivers 21 and older in California is:", options:["0.05%","0.08%","0.10%","0.04%"], answer:1, explanation:"0.08% is the legal limit for adults 21+. Above this, you are legally impaired and subject to DUI charges." },
+  { category:"Alcohol & DUI", question:"California's zero-tolerance BAC limit for drivers under 21 is:", options:["0.01%","0.04%","0.08%","0.00% — any amount"], answer:0, explanation:"0.01% — essentially zero. California has a strict zero-tolerance policy for underage drinking and driving." },
+  { category:"Alcohol & DUI", question:"It is illegal to have an open container of alcohol:", options:["Only in the driver's seat area","Anywhere in a vehicle on a public road","Only if the driver has been drinking","Only in the front seat"], answer:1, explanation:"Open containers of alcohol are illegal anywhere in a vehicle being driven on a public road." },
+  { category:"Alcohol & DUI", question:"Which of the following is true about driving after taking prescription medication?", options:["Always legal since a doctor prescribed it","Can be illegal if it impairs your ability to drive safely","Illegal only if combined with alcohol","Legal if taken the day before driving"], answer:1, explanation:"Prescription medications can impair driving. If a drug affects your ability to drive safely, operating a vehicle is illegal." },
+  { category:"Laws & Fines", question:"California's minimum liability insurance requirement is:", options:["$10,000 / $20,000 / $5,000","$15,000 / $30,000 / $5,000","$25,000 / $50,000 / $10,000","$20,000 / $40,000 / $10,000"], answer:1, explanation:"California requires 15/30/5: $15,000 per person bodily injury, $30,000 per accident, $5,000 property damage." },
+  { category:"Laws & Fines", question:"Fines for speeding in a construction zone when workers are present are:", options:["Same as a regular speeding ticket","Doubled","Tripled","Increased by a $100 flat fee"], answer:1, explanation:"Fines double in construction zones when workers are present, as a safety measure to protect road workers." },
+  { category:"Laws & Fines", question:"As of January 1, 2026, California's move-over law requires you to slow down or change lanes for:", options:["Emergency vehicles only","Emergency and law enforcement vehicles only","Any stationary vehicle displaying hazard lights","Vehicles stopped on the shoulder only"], answer:2, explanation:"The 2026 update expanded the law to cover ANY stationary vehicle with hazard lights — not just emergency vehicles." },
+  { category:"Laws & Fines", question:"You must report an accident involving injury or death to the DMV within:", options:["5 days","10 days","30 days","24 hours"], answer:1, explanation:"Accidents involving injury or death must be reported to the DMV within 10 days." },
+  { category:"Laws & Fines", question:"Smoking inside a vehicle with a passenger younger than 18 years old is:", options:["Legal if a window is open","Illegal","Legal on highways only","Legal if the minor has parental permission"], answer:1, explanation:"It is illegal to smoke in a vehicle when anyone under 18 is present, regardless of window position." },
+  { category:"Provisional License (Under 18)", question:"The minimum age to apply for a California instruction permit is:", options:["15 years old","15½ years old","16 years old","14 years old"], answer:1, explanation:"15½ (15 years, 6 months) is the minimum age to apply for an instruction permit in California." },
+  { category:"Provisional License (Under 18)", question:"Before getting a provisional license, a minor must hold the instruction permit for at least:", options:["3 months","6 months","12 months","Until they turn 16"], answer:1, explanation:"The permit must be held for a minimum of 6 months, regardless of when the minor turns 16." },
+  { category:"Provisional License (Under 18)", question:"Before taking the behind-the-wheel test, a minor must complete at least:", options:["25 hours including 5 at night","40 hours including 10 at night","50 hours including 10 at night","60 hours including 15 at night"], answer:2, explanation:"50 total supervised hours, with at least 10 at night, logged with a licensed California driver aged 25 or older." },
+  { category:"Provisional License (Under 18)", question:"During the instruction permit phase, a minor must be accompanied by a licensed California driver who is at least:", options:["18 years old","21 years old","25 years old","Any licensed adult"], answer:2, explanation:"A licensed California driver aged 25 or older must accompany the minor and be close enough to take control." },
+  { category:"Provisional License (Under 18)", question:"During the first 12 months of a provisional license, a minor may NOT drive between:", options:["10 p.m. and 6 a.m.","11 p.m. and 5 a.m.","Midnight and 6 a.m.","9 p.m. and 6 a.m."], answer:1, explanation:"11 PM to 5 AM is the restricted window for the first 12 months. Exceptions exist for emergencies, school, or employment with a signed note." },
+  { category:"Provisional License (Under 18)", question:"During the first 12 months of a provisional license, a minor may NOT transport passengers under 20 unless accompanied by:", options:["Any licensed adult driver","A parent, guardian, or licensed driver aged 25 or older","A licensed driver aged 21 or older","A sibling who is 18 or older"], answer:1, explanation:"A parent, guardian, or licensed driver 25+ must be present when a provisional driver carries passengers under 20." },
+  { category:"Provisional License (Under 18)", question:"A minor with a provisional license may break driving restrictions if:", options:["A parent has given verbal permission","It is required for a medical emergency, school, or employment, with a signed note","The minor has had the license for 6 months without violations","Another licensed adult is anywhere in the car"], answer:1, explanation:"Exceptions require a valid reason (emergency, school, work) AND a signed note from a parent or guardian carried in the vehicle." },
+  { category:"Provisional License (Under 18)", question:"For minors, using a cell phone while driving is:", options:["Legal with a hands-free device","Illegal under any circumstances except genuine emergencies","Legal for calls under 2 minutes","Legal if the phone is mounted on the dashboard"], answer:1, explanation:"Minors cannot use ANY cell phone while driving — hands-free included — except in genuine emergencies. Adults may use hands-free." },
+  { category:"Provisional License (Under 18)", question:"If a minor fails the written knowledge test, they must wait before retaking it:", options:["3 days","7 days","14 days","30 days"], answer:1, explanation:"7 days (not counting the day of the failed test) before a minor can retake the knowledge test." },
+  { category:"Provisional License (Under 18)", question:"The 'provisional' restriction on a minor's license ends:", options:["After 12 months of clean driving OR when they turn 18, whichever comes first","Automatically after exactly 12 months","Only when they turn 18","After 6 months if there are no violations"], answer:0, explanation:"Restrictions end after 12 months with no at-fault collisions or moving violations — OR when the driver turns 18, whichever comes first." },
+];
+
+const CAT_COLORS = {
+  "Road Signs":                    "#e8472a",
+  "Traffic Signals":               "#f0a500",
+  "Lane Markings":                 "#1a73e8",
+  "Speed Limits":                  "#1e8e3e",
+  "Right of Way":                  "#9334ea",
+  "Safe Driving":                  "#0891b2",
+  "Parking":                       "#d97706",
+  "Alcohol & DUI":                 "#dc2626",
+  "Laws & Fines":                  "#64748b",
+  "Provisional License (Under 18)":"#0d9488",
+};
+
+let shuffled=[], current=0, selected=null, confirmed=false, answers=[];
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Build category pills on intro
+(function(){
+  const pills = document.getElementById('catPills');
+  Object.entries(CAT_COLORS).forEach(([cat,color])=>{
+    const p = document.createElement('div');
+    p.className='cat-pill';
+    p.innerHTML=`<span class="cat-dot" style="background:${color}"></span>${cat}`;
+    pills.appendChild(p);
+  });
+})();
+
+function startQuiz(){
+  shuffled=shuffle(ALL_QUESTIONS);
+  current=0; selected=null; confirmed=false; answers=[];
+  document.getElementById('navRight').textContent='';
+  show('quiz');
+  renderQuestion();
+}
+
+function confirmRestart(){
+  if(confirm('Start over? Your progress will be lost.')){startQuiz();}
+}
+
+function renderQuestion(){
+  const q=shuffled[current], total=shuffled.length;
+  const color=CAT_COLORS[q.category]||'#64748b';
+
+  // progress bar
+  document.getElementById('progressFill').style.width=`${(current/total)*100}%`;
+  document.getElementById('progressFill').style.background=color;
+
+  // category label
+  const cl=document.getElementById('progressCat');
+  cl.textContent=q.category;
+  cl.style.background=color+'18';
+  cl.style.color=color;
+  cl.style.border=`1px solid ${color}40`;
+  cl.style.borderRadius='10px';
+  cl.style.padding='2px 10px';
+  cl.style.fontSize='12px';
+  cl.style.fontWeight='500';
+
+  document.getElementById('progressNums').textContent=`${current+1} of ${total}`;
+  document.getElementById('navRight').textContent=`${current+1} / ${total}`;
+
+  // live score
+  const c=answers.filter(Boolean).length, w=answers.filter(v=>!v).length;
+  document.getElementById('chipCorrect').textContent=`✓ ${c} Correct`;
+  document.getElementById('chipWrong').textContent=`✗ ${w} Wrong`;
+
+  document.getElementById('questionNum').textContent=`Question ${current+1}`;
+  document.getElementById('questionText').textContent=q.question;
+
+  // options
+  const container=document.getElementById('optionsContainer');
+  container.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='option';
+    btn.dataset.index=i;
+    btn.innerHTML=`
+      <div class="option-badge">${String.fromCharCode(65+i)}</div>
+      <div class="option-text">${opt}</div>
+      <div class="option-status"></div>`;
+    btn.onclick=()=>selectOption(i);
+    container.appendChild(btn);
+  });
+
+  // feedback
+  const fb=document.getElementById('feedback');
+  fb.className='feedback';
+  fb.style.display='none';
+
+  // buttons
+  const bc=document.getElementById('btnConfirm'), bn=document.getElementById('btnNext');
+  bc.className='btn-confirm'; bc.style.display='flex'; bc.style.flex='1';
+  bn.style.display='none';
+
+  selected=null; confirmed=false;
+}
+
+function selectOption(i){
+  if(confirmed) return;
+  selected=i;
+  document.querySelectorAll('.option').forEach((btn,idx)=>{
+    btn.classList.remove('selected');
+  });
+  document.querySelectorAll('.option')[i].classList.add('selected');
+
+  const bc=document.getElementById('btnConfirm');
+  bc.classList.add('ready');
+  bc.textContent='Check Answer';
+}
+
+function confirmAnswer(){
+  if(selected===null||confirmed) return;
+  confirmed=true;
+  const q=shuffled[current];
+  const isCorrect=selected===q.answer;
+  answers.push(isCorrect);
+
+  document.querySelectorAll('.option').forEach((btn,i)=>{
+    btn.classList.add('locked');
+    const badge=btn.querySelector('.option-badge');
+    const status=btn.querySelector('.option-status');
+    if(i===q.answer){
+      btn.classList.add('correct');
+      badge.textContent='✓';
+      status.textContent='✓';
+    } else if(i===selected&&!isCorrect){
+      btn.classList.add('wrong');
+      badge.textContent='✗';
+      status.textContent='✗';
+    }
+  });
+
+  // feedback banner
+  const fb=document.getElementById('feedback');
+  const fi=document.getElementById('feedbackIcon');
+  const ft=document.getElementById('feedbackTitle');
+  const fx=document.getElementById('feedbackText');
+
+  if(isCorrect){
+    fb.className='feedback feedback-correct visible';
+    fi.textContent='✅';
+    ft.textContent='Correct!';
+  } else {
+    fb.className='feedback feedback-wrong visible';
+    fi.textContent='❌';
+    ft.textContent='Not quite.';
+  }
+  fx.textContent=q.explanation;
+
+  // update live score chips
+  const c=answers.filter(Boolean).length, w=answers.filter(v=>!v).length;
+  document.getElementById('chipCorrect').textContent=`✓ ${c} Correct`;
+  document.getElementById('chipWrong').textContent=`✗ ${w} Wrong`;
+
+  const bc=document.getElementById('btnConfirm'), bn=document.getElementById('btnNext');
+  bc.style.display='none';
+  bn.style.display='flex'; bn.style.flex='1';
+  bn.textContent=current+1>=shuffled.length?'See Results ›':'Next ›';
+}
+
+function nextQuestion(){
+  if(current+1>=shuffled.length){showResult();}
+  else{current++;renderQuestion();}
+}
+
+function showResult(){
+  const total=shuffled.length;
+  const score=answers.filter(Boolean).length;
+  const pct=Math.round((score/total)*100);
+  const passed=pct>=83;
+
+  document.getElementById('resultPct').textContent=pct+'%';
+  document.getElementById('resultPct').style.color=passed?'#1e8e3e':'#d93025';
+  document.getElementById('resultVerdict').textContent=passed?'You would pass! 🎉':'Keep studying 📚';
+  document.getElementById('resultVerdict').style.color=passed?'#1e8e3e':'#d93025';
+  document.getElementById('resultSub').textContent=`${score} of ${total} correct — need 83% (${Math.ceil(total*0.83)}) to pass`;
+
+  document.getElementById('resultCorrectChip').textContent=`✓ ${score} Correct`;
+  document.getElementById('resultWrongChip').textContent=`✗ ${total-score} Wrong`;
+
+  // donut
+  const r=52, circ=2*Math.PI*r;
+  const fill=document.getElementById('donutFill');
+  fill.style.stroke=passed?'#34a853':'#ea4335';
+  fill.style.strokeDasharray=`${(pct/100)*circ} ${circ}`;
+
+  // category breakdown
+  const stats={};
+  shuffled.forEach((q,i)=>{
+    if(!stats[q.category]) stats[q.category]={correct:0,total:0};
+    if(i<answers.length){stats[q.category].total++;if(answers[i])stats[q.category].correct++;}
+  });
+
+  const bd=document.getElementById('catBreakdown');
+  bd.innerHTML='';
+  Object.entries(stats).forEach(([cat,stat])=>{
+    const cp=stat.total>0?Math.round((stat.correct/stat.total)*100):0;
+    const color=CAT_COLORS[cat]||'#64748b';
+    const sc=cp>=83?'#1e8e3e':'#d93025';
+    bd.innerHTML+=`
+      <div class="cat-row">
+        <div class="cat-row-top">
+          <span class="cat-row-name">${cat}</span>
+          <span class="cat-row-score" style="color:${sc}">${stat.correct}/${stat.total} (${cp}%)</span>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width:${cp}%;background:${color}"></div>
+        </div>
+      </div>`;
+  });
+
+  show('result');
+  document.getElementById('navRight').textContent=`${pct}% — ${passed?'Pass':'Fail'}`;
+}
+</script>
+</body>
+</html>
